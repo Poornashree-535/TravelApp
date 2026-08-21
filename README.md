@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Cab Booking System — Travel App
 
 A minimal Spring Boot microservices project with two services:
@@ -123,3 +124,6 @@ TravelApp/
 │
 └── README.md
 ```
+=======
+# TravelApp
+>>>>>>> 00a544f1c19dc7226629c5193f45595915265e5a
