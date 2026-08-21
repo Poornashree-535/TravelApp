@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book a Cab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <h1>Book a Cab</h1>
+
+        <form id="bookingForm">
+            <label>Passenger Name</label>
+            <input type="text" id="passengerName" required>
+
+            <label>From</label>
+            <input type="text" id="fromLocation" required>
+
+            <label>To</label>
+            <input type="text" id="toLocation" required>
+
+            <label>Distance (km)</label>
+            <input type="number" id="distance" step="0.1" min="0.1" required>
+
+            <label>Cab Type</label>
+            <select id="cabType">
+                <option value="MINI">Mini</option>
+                <option value="SEDAN" selected>Sedan</option>
+                <option value="SUV">SUV</option>
+            </select>
+
+            <button type="submit">Book Cab</button>
+        </form>
+
+        <div id="result"></div>
+
+        <a class="back-link" href="index.html">&larr; Back to home</a>
+    </div>
+
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const booking = {
+                passengerName: document.getElementById('passengerName').value,
+                fromLocation: document.getElementById('fromLocation').value,
+                toLocation: document.getElementById('toLocation').value,
+                distance: parseFloat(document.getElementById('distance').value),
+                cabType: document.getElementById('cabType').value
+            };
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.textContent = 'Booking...';
+
+            try {
+                const response = await fetch('/bookings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(booking)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Booking failed');
+                }
+
+                const saved = await response.json();
+
+                resultDiv.innerHTML = `
+                    <h3>Booking Successful!</h3>
+                    <p>Booking ID: ${saved.id}</p>
+                    <p>Passenger: ${saved.passengerName}</p>
+                    <p>From: ${saved.fromLocation}</p>
+                    <p>To: ${saved.toLocation}</p>
+                    <p>Cab: ${saved.cabType}</p>
+                    <p>Distance: ${saved.distance} km</p>
+                    <p>Fare: ₹${saved.fare}</p>
+                    <p>Status: ${saved.status}</p>
+                `;
+            } catch (err) {
+                resultDiv.textContent = 'Something went wrong: ' + err.message;
+            }
+        });
+    </script>
+</body>
+</html>
